@@ -1,4 +1,4 @@
-// EDtunnel - A Cloudflare Worker-based VLESS Proxy with WebSocket Transport
+// EDtunnel - A Cloudflare Worker-based SomethingElse Proxy with WebSocket Transport
 // @ts-ignore
 import { connect } from 'cloudflare:sockets';
 
@@ -675,7 +675,7 @@ function MakeReadableWebSocketStream(webSocketServer, earlyDataHeader, log) {
 }
 
 /**
- * Processes VLESS protocol header.
+ * Processes  protocol header.
  * Extracts and validates protocol information from buffer.
  * @param {ArrayBuffer} protocolBuffer - Buffer containing protocol header
  * @param {string} userID - User ID for validation
@@ -912,7 +912,7 @@ async function handleDNSQuery(udpChunk, webSocket, protocolResponseHeader, log) 
 		const dnsServer = '8.8.4.4'; // change to 1.1.1.1 after cf fix connect own ip bug
 		const dnsPort = 53;
 		/** @type {ArrayBuffer | null} */
-		let vlessHeader = protocolResponseHeader;
+		let somethingelseHeader = protocolResponseHeader;
 		/** @type {import("@cloudflare/workers-types").Socket} */
 		const tcpSocket = connect({
 			hostname: dnsServer,
@@ -926,9 +926,9 @@ async function handleDNSQuery(udpChunk, webSocket, protocolResponseHeader, log) 
 		await tcpSocket.readable.pipeTo(new WritableStream({
 			async write(chunk) {
 				if (webSocket.readyState === WS_READY_STATE_OPEN) {
-					if (vlessHeader) {
-						webSocket.send(await new Blob([vlessHeader, chunk]).arrayBuffer());
-						vlessHeader = null;
+					if (somethingelseHeader) {
+						webSocket.send(await new Blob([somethingelseHeader, chunk]).arrayBuffer());
+						somethingelseHeader = null;
 					} else {
 						webSocket.send(chunk);
 					}
@@ -1129,7 +1129,7 @@ const pt = 'dmxlc3M=';
 const ed = 'RUR0dW5uZWw=';
 
 /**
- * Generates configuration for VLESS client.
+ * Generates configuration for SomethingElse client.
  * @param {string} userIDs - Single or comma-separated user IDs
  * @param {string} hostName - Host name for configuration
  * @param {string|string[]} proxyIP - Proxy IP address or array of addresses
@@ -1286,11 +1286,11 @@ function getConfig(userIDs, hostName, proxyIP) {
     <div class="container">
       <h1>EDtunnel: Protocol Configuration</h1>
       <img src="https://cdn.jsdelivr.net/gh/6Kmfi6HP/EDtunnel@refs/heads/main/image/logo.png" alt="EDtunnel Logo" class="logo">
-      <p>Welcome! This function generates configuration for the vless protocol. If you found this useful, please check our GitHub project:</p>
+      <p>Welcome! This function generates configuration for the somethingelse protocol. If you found this useful, please check our GitHub project:</p>
       <p><a href="https://github.com/6Kmfi6HP/EDtunnel" target="_blank" style="color: #00ff00;">EDtunnel - https://github.com/6Kmfi6HP/EDtunnel</a></p>
       <div style="clear: both;"></div>
       <div class="btn-group">
-        <a href="//${hostName}/sub/${userIDArray[0]}" class="btn" target="_blank"><i class="fas fa-link"></i> VLESS Subscription</a>
+        <a href="//${hostName}/sub/${userIDArray[0]}" class="btn" target="_blank"><i class="fas fa-link"></i> SomethingElse Subscription</a>
         <a href="clash://install-config?url=${encodeURIComponent(`https://${hostName}/sub/${userIDArray[0]}?format=clash`)}" class="btn" target="_blank"><i class="fas fa-bolt"></i> Clash Subscription</a>
         <a href="${clash_link}" class="btn" target="_blank"><i class="fas fa-bolt"></i> Clash Link</a>
         <a href="${subbestip}" class="btn" target="_blank"><i class="fas fa-star"></i> Best IP Subscription</a>
@@ -1298,12 +1298,12 @@ function getConfig(userIDs, hostName, proxyIP) {
       <div class="subscription-info">
         <h3>Options Explained:</h3>
         <ul>
-          <li><strong>VLESS Subscription:</strong> Direct link for VLESS protocol configuration. Suitable for clients supporting VLESS.</li>
+          <li><strong>SomethingElse Subscription:</strong> Direct link for SomethingElse protocol configuration. Suitable for clients supporting SomethingElse.</li>
           <li><strong>Clash Subscription:</strong> Opens the Clash client with pre-configured settings. Best for Clash users on mobile devices.</li>
-          <li><strong>Clash Link:</strong> A web link to convert the VLESS config to Clash format. Useful for manual import or troubleshooting.</li>
+          <li><strong>Clash Link:</strong> A web link to convert the SomethingElse config to Clash format. Useful for manual import or troubleshooting.</li>
           <li><strong>Best IP Subscription:</strong> Provides a curated list of optimal server IPs for many <b>different countries</b>.</li>
         </ul>
-        <p>Choose the option that best fits your client and needs. For most users, the VLESS or Clash Subscription will be the easiest to use.</p>
+        <p>Choose the option that best fits your client and needs. For most users, the SomethingElse or Clash Subscription will be the easiest to use.</p>
       </div>
     </div>
   `;
